@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  /* Design Tokens - Cores baseadas no design original */
+  --color-primary: #006fff;
+  --color-secondary: #1179ff;
+  --color-accent: #01c8ff;
+  --color-navy-dark: #08142a;
+  --color-navy-deep: #081032;
+  --color-slate-gray: #a3bac6;
+  --color-background-light: #f6f7fb;
+  --color-text-dark: #242424;
+  --color-text-muted: #666666;
+  
+  /* Fontes baseadas no design original */
+  --font-sans: var(--font-encode-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-open-sans: var(--font-open-sans), sans-serif;
+  --font-virtual: var(--font-virtual), sans-serif;
+  --font-syncopate: var(--font-syncopate), sans-serif;
+}
+
+/* Estilos Globais Fundamentais */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-background-light);
+    color: var(--color-text-dark);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Foco visível acessível */
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Classes Utilitárias Customizadas - Grid Backgrounds */
+@layer utilities {
+  .grid-bg-light {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 111, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 111, 255, 0.04) 1px, transparent 1px);
+  }
+  
+  .grid-bg-dark {
+    background-color: #040921;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(0, 111, 255, 0.18) 0%, transparent 65%),
+      linear-gradient(rgba(80, 125, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(80, 125, 255, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+    background-position: center, center, center;
+  }
+}
